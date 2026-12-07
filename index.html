@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNITE GYM — Powerlifting, Strength & Supplements | MG Road, Ranchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-carbon: #111115;
+      --bg-card: #17181E;
+      --bg-elevated: #20222A;
+      --ember: #FF3B1D;
+      --ember-hover: #FF5438;
+      --ember-soft: rgba(255, 59, 29, 0.14);
+      --amber: #FFB800;
+      --text-primary: #F8FAFC;
+      --text-secondary: #A1A1AA;
+      --border-subtle: #27272A;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.55);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 82px;
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      background: #141418;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .rating-pill {
+      background: var(--ember);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--ember) 0%, #B91C1C 100%);
+      display: grid;
+      place-items: center;
+      font-family: 'Teko', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Teko', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--ember); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-ember { background: var(--ember); color: #FFFFFF; box-shadow: 0 6px 20px rgba(255, 59, 29, 0.3); }
+    .btn-ember:hover { background: var(--ember-hover); }
+    .btn-ghost { background: var(--bg-card); color: #FFFFFF; border: 1px solid var(--border-subtle); }
+    .btn-ghost:hover { border-color: var(--ember); }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #16171D 0%, #1E1414 55%, #111216 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      bottom: -90px;
+      left: -60px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 59, 29, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ember-soft);
+      border: 1px solid rgba(255, 59, 29, 0.4);
+      color: #FF8A75;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 span { color: var(--ember); }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-info-panel {
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .info-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .info-row:first-child { padding-top: 0; }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ember); font-weight: 700; margin-bottom: 2px; }
+    .info-val { font-size: 0.92rem; color: var(--text-primary); font-weight: 500; }
+
+    /* Sections */
+    .section {
+      max-width: 1180px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sec-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ember);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .sec-title {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(2.05rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+    }
+
+    /* Services & Highlights */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover { transform: translateY(-3px); border-color: var(--ember); }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--ember-soft);
+      color: var(--ember);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .service-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* Membership Fees */
+    .billing-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 5px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .switch-btn.active { background: var(--ember); color: #FFFFFF; }
+
+    .fees-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .fee-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+
+    .fee-card.featured {
+      border: 2px solid var(--ember);
+      background: linear-gradient(180deg, #1E1718 0%, #15161B 100%);
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: -11px;
+      right: 18px;
+      background: var(--ember);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .fee-name { font-family: 'Teko', sans-serif; font-size: 1.55rem; text-transform: uppercase; line-height: 1.05; }
+    .fee-amount { font-family: 'Teko', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--ember); line-height: 1.05; margin: 6px 0 2px; }
+    .fee-note { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .fee-list { list-style: none; font-size: 0.85rem; margin-top: 12px; }
+    .fee-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fee-list li:last-child { border-bottom: none; }
+    .tick { color: var(--ember); font-weight: 800; }
+
+    /* Online Booking Section */
+    .booking-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .booking-perks {
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .booking-perks li {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--ember);
+    }
+
+    .booking-confirm {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 0.88rem;
+      color: #DCFCE7;
+    }
+
+    /* Hours & Address */
+    .hours-location-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .card-box h3 { font-family: 'Teko', sans-serif; font-size: 1.65rem; text-transform: uppercase; margin-bottom: 10px; }
+
+    .schedule-list { list-style: none; font-size: 0.88rem; }
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+    .schedule-list li:last-child { border-bottom: none; }
+
+    .closed-tag {
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 36px auto 0;
+      padding: 20px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    /* Mobile Fixed Bar */
+    .mobile-sticky {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: #09090B;
+      border-top: 1px solid var(--border-subtle);
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .mobile-sticky a {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .m-call { background: var(--bg-card); color: #FFFFFF; border: 1px solid var(--border-subtle); }
+    .m-wa { background: #15803D; color: #FFFFFF; }
+    .m-book { background: var(--ember); color: #FFFFFF; }
+
+    @media (max-width: 900px) {
+      .hero-box, .booking-panel { grid-template-columns: 1fr; padding: 24px 20px; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .mobile-sticky { display: flex; }
+      .desktop-book-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="rating-pill">5.0 ★ (266 Reviews)</span>
+    <span><strong>IGNITE GYM</strong> • Gym Membership, Supplements &amp; Personal Training • Open Mon–Sat: 6 AM – 10 PM</span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-badge">IG</div>
+        <div>
+          <div class="brand-title">IGNITE GYM</div>
+          <div class="brand-sub">Powerlifting • Strength • Supplements</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#fees">Membership Fees</a>
+        <a href="#booking">Online Booking</a>
+        <a href="#location">Timings &amp; Address</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:09742855697" class="btn btn-ghost">Call</a>
+        <a href="#booking" class="btn btn-ember desktop-book-btn">Book Trial / Slot</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <div class="hero-kicker">🔥 Calibrated Plates, Combo Racks &amp; Strength Floor</div>
+        <h1>Build Raw Strength &amp; Power at <span>IGNITE GYM</span></h1>
+        <p>Motivating, clean training environment featuring professional powerlifting equipment, calibrated plates, combo racks, gym membership, supplements, and personal training.</p>
+        <div class="hero-buttons">
+          <a href="#booking" class="btn btn-ember">Book Online Now</a>
+          <a href="https://wa.me/919742855697?text=Hi%20IGNITE%20GYM%2C%20I%20want%20details%20about%20gym%20membership%2C%20personal%20training%20and%20supplements." target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
+          <a href="https://maps.google.com/?q=IGNITE+GYM+Ayesha+Tower+Dr+Fateullah+Road+Mahatma+Gandhi+Main+Rd+Ranchi" target="_blank" rel="noopener" class="btn btn-ghost">Directions ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-info-panel">
+        <div class="info-row">
+          <div class="info-label">Core Services</div>
+          <div class="info-val">Gym Membership, Supplements &amp; Personal Training</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Gym Timings</div>
+          <div class="info-val">Mon–Sat: 6:00 AM – 10:00 PM • Sunday: Closed</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Address</div>
+          <div class="info-val">2nd Floor Ayesha Tower, Dr. Fateullah Road, Mahatma Gandhi Main Rd, Masjid Ln, beside Doctor Fatehullah Lane, Lower Bazar, Ranchi</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Phone &amp; WhatsApp</div>
+          <div class="info-val"><a href="tel:09742855697" style="color: var(--ember); text-decoration: none; font-weight: 700;">097428 55697</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Equipment -->
+  <section id="services" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">What We Offer</div>
+        <h2 class="sec-title">Services &amp; Powerlifting Setup</h2>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏋️</div>
+        <h3>Calibrated Plates &amp; Combo Racks</h3>
+        <p>Dedicated strength and powerlifting setup with modern equipment, calibrated plates, and combo racks for serious lifting.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Personal Training (PT)</h3>
+        <p>One-on-one coaching for strength progression, powerlifting lifts, fat loss, and structured physique transformation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🥤</div>
+        <h3>Supplements Counter</h3>
+        <p>Convenient access to workout supplements and guidance on timing and nutrition alongside your training.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧼</div>
+        <h3>Clean &amp; Inclusive Environment</h3>
+        <p>Well-maintained, motivating training space rated 5.0★ across 266 Google reviews for focused daily sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership & PT Fees -->
+  <section id="fees" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Transparent Plans</div>
+        <h2 class="sec-title">Membership &amp; Training Fees</h2>
+      </div>
+      <div class="billing-switch">
+        <button type="button" class="switch-btn active" id="floorTab" onclick="setPlanTab('floor')">Gym Floor Plans</button>
+        <button type="button" class="switch-btn" id="ptTab" onclick="setPlanTab('pt')">Personal Training</button>
+      </div>
+    </div>
+
+    <div class="fees-grid" id="feesGrid"></div>
+    <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 10px;">
+      *Indicative fee structure for online booking reference. Confirm current batch offers or supplement combos at the gym desk (097428 55697).
+    </p>
+  </section>
+
+  <!-- Online Booking -->
+  <section id="booking" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Instant Reservation</div>
+        <h2 class="sec-title">Online Trial, Membership &amp; PT Booking</h2>
+      </div>
+    </div>
+
+    <div class="booking-panel">
+      <div>
+        <h3 style="font-family: 'Teko', sans-serif; font-size: 1.75rem; text-transform: uppercase;">Reserve Your Spot Online</h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+          Select your plan or trial session, pick a preferred date and time slot, and confirm your booking directly on WhatsApp or get a booking reference ID.
+        </p>
+        <ul class="booking-perks">
+          <li><span class="tick">✓</span><span>Free 1-Day Trial or Membership Slot Booking</span></li>
+          <li><span class="tick">✓</span><span>Personal Training &amp; Supplement Consultation Option</span></li>
+          <li><span class="tick">✓</span><span>Direct confirmation via 097428 55697</span></li>
+        </ul>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" required placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="phoneNum">Phone / WhatsApp Number *</label>
+            <input type="tel" id="phoneNum" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label for="bookingType">Booking Type</label>
+            <select id="bookingType">
+              <option value="Free Trial Session">Free Trial Session</option>
+              <option value="1 Month Membership (₹1,199)">1 Month Membership (₹1,199)</option>
+              <option value="3 Months Membership (₹2,999)">3 Months Membership (₹2,999)</option>
+              <option value="6 Months Membership (₹5,299)">6 Months Membership (₹5,299)</option>
+              <option value="12 Months Membership (₹8,999)">12 Months Membership (₹8,999)</option>
+              <option value="Personal Training Add-On">Personal Training Add-On</option>
+              <option value="Supplement Inquiry">Supplement Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prefDate">Preferred Start / Visit Date *</label>
+            <input type="date" id="prefDate" required />
+          </div>
+          <div class="field">
+            <label for="timeSlot">Preferred Time Slot (6 AM – 10 PM)</label>
+            <select id="timeSlot">
+              <option>Morning (6:00 AM – 9:00 AM)</option>
+              <option>Late Morning (9:00 AM – 12:00 PM)</option>
+              <option>Afternoon (12:00 PM – 4:00 PM)</option>
+              <option>Evening (4:00 PM – 7:00 PM)</option>
+              <option>Night (7:00 PM – 10:00 PM)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="goalNote">Fitness Goal / Notes (Optional)</label>
+            <input type="text" id="goalNote" placeholder="e.g. Powerlifting, weight loss, whey protein" />
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+          <button type="submit" class="btn btn-ember" style="flex: 1;">Confirm Booking &amp; Open WhatsApp</button>
+        </div>
+
+        <div id="bookingConfirm" class="booking-confirm"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Timings & Address -->
+  <section id="location" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Visit The Gym</div>
+        <h2 class="sec-title">Opening Hours &amp; Address</h2>
+      </div>
+    </div>
+
+    <div class="hours-location-grid">
+      <div class="card-box">
+        <h3>Weekly Timings</h3>
+        <ul class="schedule-list">
+          <li><span>Monday</span><strong>6:00 AM – 10:00 PM</strong></li>
+          <li><span>Tuesday</span><strong>6:00 AM – 10:00 PM</strong></li>
+          <li><span>Wednesday</span><strong>6:00 AM – 10:00 PM</strong></li>
+          <li><span>Thursday</span><strong>6:00 AM – 10:00 PM</strong></li>
+          <li><span>Friday</span><strong>6:00 AM – 10:00 PM</strong></li>
+          <li><span>Saturday</span><strong>6:00 AM – 10:00 PM</strong></li>
+          <li><span>Sunday</span><span class="closed-tag">Closed</span></li>
+        </ul>
+      </div>
+
+      <div class="card-box">
+        <h3>Address &amp; Contact</h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+          <strong style="color: var(--text-primary);">IGNITE GYM</strong><br />
+          2nd Floor Ayesha Tower, Dr. Fateullah Road, Mahatma Gandhi Main Rd, Masjid Ln, beside Doctor Fatehullah Lane, Lower Bazar, Ranchi
+        </p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+          <strong style="color: var(--text-primary);">Phone / WhatsApp:</strong> <a href="tel:09742855697" style="color: var(--ember); font-weight: 700; text-decoration: none;">097428 55697</a>
+        </p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+          <strong style="color: var(--text-primary);">Rating:</strong> 5.0 ★ (266 Google Reviews)
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://maps.google.com/?q=IGNITE+GYM+Ayesha+Tower+Dr+Fateullah+Road+Mahatma+Gandhi+Main+Rd+Ranchi" target="_blank" rel="noopener" class="btn btn-ember">Google Maps ↗</a>
+          <a href="https://wa.me/919742855697" target="_blank" rel="noopener" class="btn btn-ghost">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>IGNITE GYM</strong> • 2nd Floor Ayesha Tower, Dr. Fateullah Road, Mahatma Gandhi Main Rd, Masjid Ln, Lower Bazar, Ranchi</p>
+    <p style="margin-top: 4px;">5.0 ★ (266 Reviews) • Mon–Sat: 6 AM – 10 PM • 097428 55697</p>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:09742855697" class="m-call">📞 Call</a>
+    <a href="https://wa.me/919742855697" target="_blank" rel="noopener" class="m-wa">💬 WhatsApp</a>
+    <a href="#booking" class="m-book">🏋️ Book Now</a>
+  </div>
+
+  <script>
+    const FLOOR_PLANS = [
+      {
+        name: "1 Month Plan",
+        price: "₹1,199",
+        note: "Monthly Membership",
+        featured: false,
+        perks: ["Full Strength & Powerlifting Access", "Calibrated Plates & Combo Racks", "Open 6 AM – 10 PM (Mon–Sat)", "General Floor Guidance"]
+      },
+      {
+        name: "3 Months Plan",
+        price: "₹2,999",
+        note: "Save ~₹598 vs Monthly",
+        featured: true,
+        perks: ["Full Gym & Powerlifting Floor", "Structured Strength Progression", "Supplement Guidance Included", "Flexible Timings"]
+      },
+      {
+        name: "6 Months Plan",
+        price: "₹5,299",
+        note: "Save ~₹1,895 vs Monthly",
+        featured: false,
+        perks: ["Half-Year Unlimited Access", "Strength & Conditioning Tracking", "Diet & Supplement Advice", "Priority Floor Support"]
+      },
+      {
+        name: "12 Months Plan",
+        price: "₹8,999",
+        note: "Best Annual Value",
+        featured: false,
+        perks: ["Full Year Membership", "Long-Term Transformation Plan", "Supplement Combo Perks", "Complimentary Guest Pass"]
+      }
+    ];
+
+    const PT_PLANS = [
+      {
+        name: "1 Month Personal Training",
+        price: "₹3,499",
+        note: "1-on-1 Dedicated Coaching",
+        featured: true,
+        perks: ["Daily Form & Lift Correction", "Powerlifting / Hypertrophy Split", "Diet & Supplement Plan", "Progress Check-ins"]
+      },
+      {
+        name: "3 Months Transformation PT",
+        price: "₹8,999",
+        note: "Complete 12-Week Coaching",
+        featured: false,
+        perks: ["1-on-1 Strength & Physique Coaching", "Custom Workout + Nutrition Plan", "Regular Strength PR Tracking", "Supplement Timing Guidance"]
+      },
+      {
+        name: "Single PT / Trial Session",
+        price: "₹299",
+        note: "Try 1-on-1 Session First",
+        featured: false,
+        perks: ["60-Minute Guided Session", "Technique & Mobility Assessment", "Goal & Routine Roadmap", "Adjustable Toward Monthly PT"]
+      }
+    ];
+
+    let activeTab = "floor";
+
+    function setPlanTab(tab) {
+      activeTab = tab;
+      document.getElementById("floorTab").classList.toggle("active", tab === "floor");
+      document.getElementById("ptTab").classList.toggle("active", tab === "pt");
+      renderFees();
+    }
+
+    function renderFees() {
+      const list = activeTab === "floor" ? FLOOR_PLANS : PT_PLANS;
+      document.getElementById("feesGrid").innerHTML = list.map(item => `
+        <div class="fee-card ${item.featured ? "featured" : ""}">
+          ${item.featured ? `<span class="featured-tag">Most Popular</span>` : ""}
+          <div>
+            <div class="fee-name">${item.name}</div>
+            <div class="fee-amount">${item.price}</div>
+            <div class="fee-note">${item.note}</div>
+            <ul class="fee-list">
+              ${item.perks.map(p => `<li><span class="tick">✓</span><span>${p}</span></li>`).join("")}
+            </ul>
+          </div>
+          <button type="button" class="btn ${item.featured ? "btn-ember" : "btn-ghost"}" style="width: 100%;" onclick="selectBookingOption('${item.name} (${item.price})')">
+            Book This Plan
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function selectBookingOption(label) {
+      const sel = document.getElementById("bookingType");
+      let found = false;
+      for (let opt of sel.options) {
+        if (opt.value === label || label.includes(opt.value.split(" (")[0])) {
+          sel.value = opt.value;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        const opt = document.createElement("option");
+        opt.value = label;
+        opt.text = label;
+        sel.add(opt);
+        sel.value = label;
+      }
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phoneNum").value.trim();
+      const type = document.getElementById("bookingType").value;
+      const date = document.getElementById("prefDate").value;
+      const slot = document.getElementById("timeSlot").value;
+      const note = document.getElementById("goalNote").value.trim();
+      const refId = "IG-" + Math.floor(100000 + Math.random() * 900000);
+
+      const confirmBox = document.getElementById("bookingConfirm");
+      confirmBox.style.display = "block";
+      confirmBox.innerHTML = `<strong>Booking Request Prepared (${refId})</strong> — ${name} (${phone}) for <strong>${type}</strong> on <strong>${date}</strong> [${slot}]. Opening WhatsApp to send confirmation to 097428 55697...`;
+
+      const text = encodeURIComponent(
+        `Hi IGNITE GYM, Online Booking Request (${refId}):
+Name: ${name}
+Phone: ${phone}
+Plan/Service: ${type}
+Date: ${date}
+Time Slot: ${slot}${note ? "
+Notes: " + note : ""}`
+      );
+      window.open(`https://wa.me/919742855697?text=${text}`, "_blank", "noopener");
+    }
+
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("prefDate").min = today;
+    document.getElementById("prefDate").value = today;
+
+    renderFees();
+  </script>
+</body>
+</html>
